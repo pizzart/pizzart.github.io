@@ -4,6 +4,18 @@
   animation-range: 0rem 5000rem;
 }
 
+::view-transition-old(root) {
+  animation:
+    90ms cubic-bezier(0.4, 0, 1, 1) both fade-out,
+    300ms cubic-bezier(0.4, 0, 0.2, 1) both slide-down;
+}
+
+::view-transition-new(root) {
+  animation:
+    210ms cubic-bezier(0, 0, 0.2, 1) 90ms both fade-in,
+    300ms cubic-bezier(0.4, 0, 0.2, 1) both slide-from-up;
+}
+
 @keyframes parallax {
   from {
     background-position: top 0px center;
@@ -53,5 +65,29 @@
   .dropdown-content.open>* {
     opacity: 0;
     transform: translateY(6px);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes slide-from-up {
+  from {
+    transform: translateY(-3rem);
+  }
+}
+
+@keyframes slide-down {
+  to {
+    transform: translateY(3rem);
   }
 }

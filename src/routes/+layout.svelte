@@ -3,10 +3,22 @@
   import Dropdown from "#lib/Dropdown.svelte";
   import { animations, darkMode } from "#lib/state.svelte.ts";
   import Toggle from "#lib/Toggle.svelte";
+  import { onNavigate } from "$app/navigation";
   import { page } from "$app/state";
 
   import { onMount } from "svelte";
   let mounted = $state(false);
+
+  onNavigate((navigation) => {
+    if (!document.startViewTransition || !animations.value) return;
+
+    return new Promise((resolve) => {
+      document.startViewTransition(async () => {
+        resolve();
+        await navigation.complete;
+      });
+    });
+  });
 
   onMount(() => {
     mounted = true;

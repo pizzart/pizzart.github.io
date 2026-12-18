@@ -46,6 +46,8 @@
       var(--bg) 0.7rem,
       var(--bg-light1) 0,
       var(--bg-light1) 1.4rem) fixed;
+
+  view-transition-name: unset;
 }
 
 ::selection {
@@ -70,6 +72,8 @@ main {
     /* var(--shadow-inset-in-quad), */
     var(--shadow-size) var(--shadow-size) var(--blur-size) 0 var(--shadow-color),
     calc(var(--shadow-size) * -1) calc(var(--shadow-size) * -1) var(--blur-size) 0 var(--shadow-color-light);
+
+  view-transition-name: root;
 }
 
 h1 {
