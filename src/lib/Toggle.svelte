@@ -9,7 +9,7 @@
 </label>
 
 <style lang="scss">
-  @use "styles/variables";
+  @use "@lib/styles/variables";
 
   .toggle {
     --text: 0.9em; /* text size */

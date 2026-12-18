@@ -1,5 +1,6 @@
 <script lang="ts">
-  import type { PostData } from "../../lib/types";
+  import type { PostData } from "#lib/types.ts";
+  import { resolve } from "$app/paths";
 
   let { data }: { data: { posts: PostData[] } } = $props();
   const tags = new Set(
@@ -65,7 +66,9 @@
   <div class="posts">
     {#each visiblePosts as post}
       <span>
-        <a href="/blog/{post.name}">{post.title}</a><span class="note">
+        <a href={resolve("/blog/[slug]", { slug: post.name })}>
+          {post.title}
+        </a><span class="note">
           &nbsp; - {new Intl.DateTimeFormat().format(post.date)} ({#each post.tags as tag, i}
             <button class="tag" onclick={() => addFilterTag(tag)}>
               #{tag}

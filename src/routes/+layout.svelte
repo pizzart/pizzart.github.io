@@ -4,9 +4,17 @@
   import { animations, darkMode } from "#lib/state.svelte.ts";
   import Toggle from "#lib/Toggle.svelte";
   import { onNavigate } from "$app/navigation";
+  import { resolve } from "$app/paths";
   import { page } from "$app/state";
-
   import { onMount } from "svelte";
+
+  import "#lib/styles/shared.css";
+  import "#lib/styles/colors-shared.css";
+  import darkCss from "#lib/styles/colors-dark.css?url";
+  import lightCss from "#lib/styles/colors-light.css?url";
+  import animsCss from "#lib/styles/animations.css?url";
+  import noscriptCss from "#lib/styles/noscript.css?url";
+
   let mounted = $state(false);
 
   onNavigate((navigation) => {
@@ -28,35 +36,33 @@
 </script>
 
 <svelte:head>
+  <noscript><link rel="stylesheet" href={noscriptCss} /></noscript>
+
   <link rel="icon" href={favicon} />
   {#if mounted}
     {#if animations.value}
-      <link rel="stylesheet" href="/animations.css" />
+      <link rel="stylesheet" href={animsCss} />
     {/if}
-    {#if darkMode.value}
-      <link rel="stylesheet" href="/colors-dark.css" />
-    {:else}
-      <link rel="stylesheet" href="/colors-light.css" />
-    {/if}
+    <link rel="stylesheet" href={darkMode.value ? darkCss : lightCss} />
   {:else}
-    <link rel="stylesheet" href="/colors-dark.css" />
+    <link rel="stylesheet" href={darkCss} />
   {/if}
 </svelte:head>
 
 <nav>
-  <div class="left"><a href="/" class="homelink">pizzart</a></div>
+  <div class="left"><a href={resolve("/")} class="homelink">pizzart</a></div>
   <div class="right">
     <!-- <a href="/">home</a> -->
     <div class="links">
-      <a href="/about">
-        {#if page.url.pathname == "/about"}>{/if}about me
+      <a href={resolve("/about")}>
+        {#if page.url.pathname.endsWith("/about")}>{/if}about me
       </a>
-      <a href="/blog">
-        {#if page.url.pathname.startsWith("/blog")}>{/if}blog
+      <a href={resolve("/blog")}>
+        {#if page.url.pathname.includes("/blog")}>{/if}blog
       </a>
       <!-- TODO: create an actual projects page -->
       <a href="https://pizzart.itch.io" target="_blank">
-        {#if page.url.pathname == "/projects"}>{/if}projects
+        {#if page.url.pathname.endsWith("/projects")}>{/if}projects
       </a>
     </div>
     <Dropdown innerHtml="≡">
@@ -71,7 +77,7 @@
 <footer><small class="note">made with &lt;3 and svelte</small></footer>
 
 <style lang="scss">
-  @use "/src/lib/styles/variables.scss";
+  @use "@lib/styles/variables";
 
   nav {
     display: flex;
