@@ -1,0 +1,147 @@
+:root {
+  --shadow-color: color-mix(var(--bg-dark2), transparent 25%);
+  --shadow-color-light: color-mix(var(--bg-light3), transparent 30%);
+  --shadow-size: 0.4rem;
+  --blur-size: 0.8rem;
+  --shadow-inset: calc(var(--shadow-size) * -2);
+  --shadow-down: 0 var(--shadow-size) var(--shadow-size) var(--shadow-size) var(--shadow-color);
+  --shadow-around: 0 0 var(--shadow-size) var(--shadow-size) var(--shadow-color);
+
+  --shadow-drop: 0.2rem 0.2rem 0.4rem 0 var(--shadow-color),
+    -0.2rem -0.2rem 0.4rem 0 var(--shadow-color-light);
+  --shadow-inset-out:
+    inset -0.2rem -0.2rem 0.4rem 0 var(--shadow-color),
+    inset 0.2rem 0.2rem 0.4rem 0 var(--shadow-color-light);
+  --shadow-inset-in:
+    inset 0.2rem 0.2rem 0.4rem 0 var(--shadow-color),
+    inset -0.2rem -0.2rem 0.4rem 0 var(--shadow-color-light);
+  --shadow-inset-in-quad:
+    inset -0.2rem 0 0.4rem var(--shadow-color),
+    inset 0 -0.2rem 0.4rem var(--shadow-color),
+    inset 0.2rem 0 0.4rem var(--shadow-color-light),
+    inset 0 0.2rem 0.4rem var(--shadow-color-light);
+  --shadow-out:
+    var(--shadow-drop),
+    var(--shadow-inset-out);
+  --shadow-in:
+    var(--shadow-drop),
+    var(--shadow-inset-in);
+
+  --round: 0.4rem;
+  --sharp: 0.2rem;
+
+  --cubic-in: cubic-bezier(0.55, 0.055, 0.675, 0.19);
+  --cubic-out: cubic-bezier(0.215, 0.61, 0.355, 1);
+
+  --t-open: opacity 0.25s var(--cubic-out), transform 0.25s var(--cubic-out);
+  --t-hover: 0.1s var(--cubic-out);
+
+  color: var(--text);
+  background-color: var(--bg);
+  font-family: Verdana, Geneva, Tahoma, sans-serif;
+  font-display: swap;
+
+  background: repeating-linear-gradient(-45deg,
+      var(--bg),
+      var(--bg) 0.7rem,
+      var(--bg-light1) 0,
+      var(--bg-light1) 1.4rem) fixed;
+}
+
+::selection {
+  background-color: var(--accent-dark1);
+  color: var(--light);
+}
+
+body {
+  max-width: max(320px, 55vw, min(70ch, 100vw));
+  margin: min(1rem, 1vh) auto;
+  padding: 0 1vw;
+}
+
+main {
+  margin: 1rem 0rem;
+  padding: 1rem 1.5rem;
+  border-radius: 0.4rem;
+  background-color: var(--bg-light1);
+  line-height: 1.6;
+
+  box-shadow:
+    /* var(--shadow-inset-in-quad), */
+    var(--shadow-size) var(--shadow-size) var(--blur-size) 0 var(--shadow-color),
+    calc(var(--shadow-size) * -1) calc(var(--shadow-size) * -1) var(--blur-size) 0 var(--shadow-color-light);
+}
+
+h1 {
+  margin: 0.1rem 0;
+}
+
+h2 {
+  margin: 0.3rem 0;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+hr {
+  background-color: var(--text-light);
+  border: none;
+  height: 1px;
+}
+
+a:link {
+  color: var(--accent);
+  text-decoration: none;
+  transition: color var(--t-hover);
+}
+
+a:visited {
+  color: var(--accent-alt1);
+  text-decoration: none;
+  transition: color var(--t-hover);
+}
+
+a:hover,
+a:active {
+  color: var(--accent-highlight);
+  text-decoration: underline;
+}
+
+input,
+button {
+  font-family: inherit;
+}
+
+button {
+  padding: 0;
+  margin: 0;
+  text-align: center;
+  font-weight: normal;
+  cursor: pointer;
+  border-radius: 0.4rem;
+  border: 0.1rem solid var(--border);
+
+  color: var(--text);
+
+  box-shadow: var(--shadow-drop);
+
+  background: linear-gradient(to bottom right, var(--bg-light3), var(--bg-dark2));
+  /* background: var(--bg-light1); */
+  transition: background var(--t-hover);
+}
+
+button:hover,
+button:focus {
+  background: var(--highlight);
+  transition: background var(--t-hover);
+}
+
+button:active {
+  box-shadow: none;
+  background: linear-gradient(to bottom right, var(--bg-dark2), var(--bg-light3));
+}
+
+.note {
+  color: var(--text-light);
+}

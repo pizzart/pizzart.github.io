@@ -1,0 +1,39 @@
+@import "animations.css"(prefers-reduced-motion: no-preference);
+@import "colors-dark.css"(prefers-color-scheme: dark);
+@import "colors-light.css"(prefers-color-scheme: light);
+
+.js {
+  display: none !important;
+}
+
+.dropdown:hover .dropdown-content {
+  display: flex;
+}
+
+
+@media (prefers-reduced-motion: no-preference) {
+  .dropdown:hover .dropdown-content {
+    clip-path: inset(var(--shadow-inset));
+    opacity: 1;
+    transform: translateY(0);
+
+  }
+
+  .dropdown:hover .dropdown-content>* {
+    opacity: 1;
+    transform: none;
+    transition: var(--t-open);
+    transition-delay: calc((sibling-index() - 1) * 30ms + 80ms);
+  }
+
+  @starting-style {
+    .dropdown:hover .dropdown-content {
+      clip-path: inset(var(--shadow-inset) var(--shadow-inset) 100% var(--shadow-inset));
+    }
+
+    .dropdown:hover .dropdown-content>* {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+  }
+}

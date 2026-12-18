@@ -1,0 +1,40 @@
+@use "sass:list";
+
+$dark: var(--bg-dark2);
+$light: var(--bg-light3);
+
+@function shadow-inset($size, $blur-ratio: 2, $out: false) {
+  $blur: $size*$blur-ratio;
+  $shadow: color-mix(transparent, black 30%);
+  $highlight: color-mix(transparent, white 30%);
+
+  @if $out {
+    @return inset (-$size) (-$size) $blur $shadow,
+    inset $size $size $blur $highlight;
+  }
+
+  @else {
+    @return inset (-$size) (-$size) $blur $highlight,
+    inset $size $size $blur $shadow;
+  }
+}
+
+@function shadow-drop($size, $blur-ratio: 2) {
+  $blur: $size*$blur-ratio;
+  $shadow: color-mix(transparent, black 30%);
+  $highlight: color-mix(transparent, white 15%);
+
+  @return $size $size $blur $shadow,
+  (-$size) (-$size) $blur $highlight;
+}
+
+@mixin diagonal-text-shadow($interval, $amount, $color) {
+  $all: (
+  );
+
+@for $i from 1 through $amount {
+  $all: list.append($all, $interval*$i $interval*$i $color, comma)
+}
+
+text-shadow: $all;
+}

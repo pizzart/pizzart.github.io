@@ -1,0 +1,26 @@
+:root {
+  --bg: var(--light);
+  --bg-light1: color-mix(var(--bg), var(--dark) 3%);
+  --bg-light2: color-mix(var(--bg), var(--dark) 4%);
+  --bg-light3: color-mix(var(--bg), white 25%);
+  --bg-dark1: color-mix(var(--bg), var(--dark) 15%);
+  --bg-dark2: color-mix(var(--bg), var(--dark) 25%);
+
+  --highlight: color-mix(var(--bg), color-mix(var(--accent) 3%, var(--dark) 20%));
+
+  --accent-light1: color-mix(var(--accent), var(--light) 10%);
+  --accent-dark1: color-mix(var(--accent), var(--dark) 10%);
+  --accent-dark2: color-mix(var(--accent), var(--dark) 20%);
+  --accent-alt1: color-mix(var(--accent), var(--alt) 15%);
+  --accent-desat: oklch(from var(--accent) l calc(c * 0.6) h);
+  --accent-highlight: color-mix(var(--accent), var(--light) 25%);
+
+  --border: color-mix(var(--bg), color-mix(var(--accent) 8%, var(--dark) 40%));
+  --border-light1: color-mix(var(--bg), color-mix(var(--accent) 8%, var(--light) 60%));
+  --border-light2: color-mix(var(--bg), color-mix(var(--accent) 9%, var(--light)));
+  --border-dark1: color-mix(var(--bg), color-mix(var(--accent) 8%, var(--dark) 80%));
+  --border-dark2: color-mix(var(--bg), color-mix(var(--accent) 8%, var(--dark)));
+
+  --text: var(--dark);
+  --text-light: color-mix(var(--text), var(--bg) 50%);
+}

@@ -1,0 +1,57 @@
+:root {
+  animation: parallax linear;
+  animation-timeline: scroll();
+  animation-range: 0rem 5000rem;
+}
+
+@keyframes parallax {
+  from {
+    background-position: top 0px center;
+  }
+
+  to {
+    background-position: top -180rem center;
+  }
+}
+
+.dropdown-content {
+  clip-path: inset(var(--shadow-inset) var(--shadow-inset) 100% var(--shadow-inset));
+  opacity: 0;
+  transform: translateY(-6px);
+  transition: all 0.2s var(--cubic-out), display 0.2s allow-discrete;
+}
+
+.dropdown-content.open {
+  clip-path: inset(var(--shadow-inset));
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.dropdown-content>* {
+  opacity: 0;
+  transform: translateY(-6px);
+  transition: opacity 0.15s var(--cubic-in), transform 0.15s var(--cubic-in);
+}
+
+.dropdown-content.open>* {
+  opacity: 1;
+  transform: none;
+  transition: var(--t-open);
+  transition-delay: calc((sibling-index() - 1) * 30ms + 80ms);
+}
+
+.switch:before,
+.switch:after {
+  transition: 0.2s var(--cubic-out);
+}
+
+@starting-style {
+  .dropdown-content.open {
+    clip-path: inset(var(--shadow-inset) var(--shadow-inset) 100% var(--shadow-inset));
+  }
+
+  .dropdown-content.open>* {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
